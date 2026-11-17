@@ -4,3 +4,4 @@
 /.phpstan.cache/
 /tests/App/var/
 /tests/App/config/reference.php
+/graft/
