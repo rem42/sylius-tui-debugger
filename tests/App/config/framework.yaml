@@ -1,0 +1,29 @@
+framework:
+    test: true
+    secret: test
+    http_method_override: false
+    handle_all_throwables: true
+    php_errors:
+        log: true
+    router:
+        resource: '%kernel.project_dir%/config/routes.yaml'
+        utf8: true
+    workflows:
+        order_checkout:
+            type: state_machine
+            marking_store:
+                type: method
+                property: checkoutState
+            supports: [stdClass]
+            initial_marking: cart
+            places: [cart, addressed, shipping_selected, completed]
+            transitions:
+                address:
+                    from: [cart, shipping_selected]
+                    to: addressed
+                select_shipping:
+                    from: addressed
+                    to: shipping_selected
+                complete:
+                    from: shipping_selected
+                    to: completed

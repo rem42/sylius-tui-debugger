@@ -1,0 +1,74 @@
+services:
+    Rem42\SyliusTuiDebugger\Tests\App\BookCardComponent:
+        autoconfigure: true
+
+    Rem42\SyliusTuiDebugger\Tests\App\NullGridDriver:
+        tags:
+            - { name: sylius.grid_driver, alias: doctrine/orm }
+
+    workflow_listener.order_checkout:
+        class: Rem42\SyliusTuiDebugger\Tests\App\OrderCheckoutListener
+        tags:
+            - { name: kernel.event_listener, event: workflow.order_checkout.completed.complete, method: onComplete }
+
+twig:
+    default_path: '%kernel.project_dir%/templates'
+
+sylius_resource:
+    drivers: []
+    resources:
+        app.book:
+            driver: false
+            classes:
+                model: Rem42\SyliusTuiDebugger\Tests\App\Book
+
+sylius_twig_hooks:
+    hooks:
+        'app.book.index':
+            header:
+                template: 'book/header.html.twig'
+                priority: 10
+            grid:
+                component: 'app:book_card'
+                props:
+                    title: 'Dune'
+                priority: 20
+        'app.book.index.header':
+            title:
+                template: 'book/title.html.twig'
+
+sylius_grid:
+    grids:
+        app_book:
+            driver:
+                name: doctrine/orm
+                options:
+                    class: Rem42\SyliusTuiDebugger\Tests\App\Book
+            sorting:
+                title: asc
+            fields:
+                title:
+                    type: string
+                    label: Title
+                    sortable: ~
+                author:
+                    type: string
+            filters:
+                search:
+                    type: string
+                    options:
+                        fields: [title, author]
+            actions:
+                main:
+                    create:
+                        type: create
+                item:
+                    update:
+                        type: update
+                    delete:
+                        type: delete
+
+twig_component:
+    anonymous_template_directory: 'components/'
+    defaults:
+        Rem42\SyliusTuiDebugger\Tests\App\: 'components/'

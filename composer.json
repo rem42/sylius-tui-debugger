@@ -1,0 +1,63 @@
+{
+    "name": "rem42/sylius-tui-debugger",
+    "description": "Interactive terminal explorer for Sylius internals: Twig Hooks, Grids, Resources, State Machines and Twig Components.",
+    "license": "MIT",
+    "type": "symfony-bundle",
+    "keywords": ["sylius", "sylius-plugin", "symfony", "tui", "debug", "twig-hooks", "grid"],
+    "authors": [
+        {
+            "name": "rem42"
+        }
+    ],
+    "require": {
+        "php": ">=8.4.1",
+        "symfony/config": "^8.0",
+        "symfony/console": "^8.0",
+        "symfony/dependency-injection": "^8.0",
+        "symfony/event-dispatcher": "^8.0",
+        "symfony/http-kernel": "^8.0",
+        "symfony/tui": "^8.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0",
+        "sylius/grid-bundle": "^1.16",
+        "sylius/resource-bundle": "^1.14",
+        "sylius/twig-hooks": "^0.14",
+        "symfony/framework-bundle": "^8.0",
+        "symfony/routing": "^8.0",
+        "symfony/twig-bundle": "^8.0",
+        "symfony/ux-twig-component": "^3.0",
+        "symfony/workflow": "^8.0",
+        "symfony/yaml": "^8.0",
+        "symplify/easy-coding-standard": "^13.0"
+    },
+    "suggest": {
+        "sylius/grid-bundle": "To inspect grids",
+        "sylius/resource-bundle": "To inspect resources",
+        "sylius/twig-hooks": "To inspect Twig Hooks",
+        "symfony/ux-twig-component": "To inspect Twig Components",
+        "symfony/workflow": "To inspect state machines"
+    },
+    "autoload": {
+        "psr-4": {
+            "Rem42\\SyliusTuiDebugger\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Rem42\\SyliusTuiDebugger\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "beta",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "analyse": "phpstan analyse --no-progress",
+        "cs": "ecs check",
+        "cs:fix": "ecs check --fix",
+        "test": "phpunit"
+    }
+}

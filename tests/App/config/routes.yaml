@@ -1,0 +1,8 @@
+app_book_index:
+    path: /books
+    controller: app.controller.book::indexAction
+    methods: [GET]
+    defaults:
+        _sylius:
+            grid: app_book
+            section: admin
